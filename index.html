@@ -1,13 +1,22 @@
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html>
 <body>
     <h1>Hello โอ๊ต</h1>
-    
+    <input type="number" id="guessInput" placeholder="ทาย 1 - 10">
+    <button id="guessBtn">ทายเลย!</button>
+    <p id="message">เริ่มทายได้เลยครับ!</p>
     <script>
-        let age = 13;
-        let dayInYear = 365;
-        let ageInDays = age * dayInYear;
-        console.log(ageInDays);
+    const secretNumber = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("guessBtn").addEventListener("click", function() {
+        let guess = Number(document.getElementById("guessInput").value);
+        if (guess > secretNumber) {
+        document.getElementById("message").textContent = "มากไป";
+    } else if (guess < secretNumber) {
+        document.getElementById("message").textContent = "น้อยไป";
+    } else {
+        document.getElementById("message").textContent = "ถูกต้อง";
+    }
+});
     </script>
 </body>
 </html>
