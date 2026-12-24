@@ -4,10 +4,15 @@
     <h1>Hello โอ๊ต</h1>
     <input type="number" id="guessInput" placeholder="ทาย 1 - 10">
     <button id="guessBtn">ทายเลย!</button>
+    <button id="restartBtn">เริ่มเกมใหม่</button>
     <p id="message">เริ่มทายได้เลยครับ!</p>
+    <p id="attempts">ทายไปแล้ว: 0 ครั้ง</p>
     <script>
-    const secretNumber = Math.floor(Math.random() * 10) + 1;
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+    let count = 0;
     document.getElementById("guessBtn").addEventListener("click", function() {
+        count = count + 1;
+            document.getElementById("attempts").textContent = "ทายไปแล้ว: " + count + " ครั้ง";
         let guess = Number(document.getElementById("guessInput").value);
         if (guess > secretNumber) {
         document.getElementById("message").textContent = "มากไป";
@@ -17,6 +22,14 @@
         document.getElementById("message").textContent = "ถูกต้อง";
     }
 });
+    document.getElementById("restartBtn").addEventListener("click", function() {
+            secretNumber = Math.floor(Math.random() * 10) + 1;
+            count = 0;
+            document.getElementById("attempts").textContent = "ทายไปแล้ว: 0 ครั้ง";
+            document.getElementById("message").textContent = "เริ่มทายได้เลยครับ!";
+            document.getElementById("guessInput").value = "";
+        });
+
     </script>
 </body>
 </html>
