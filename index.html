@@ -39,10 +39,14 @@
     <script>
     let secretNumber = Math.floor(Math.random() * 10) + 1;
     let count = 0;
-    document.getElementById("guessBtn").addEventListener("click", function() {
+    document.getElementById("guessBtn").addEventListener("click", function(){
+        let guess = Number(document.getElementById("guessInput").value);   
+       if (guess < 1 || guess > 10) {                                     
+           document.getElementById("message").textContent = "กรุณาใส่เลข 1 ถึง 10 เท่านั้นครับ!";  
+           return;                                                        
+       }
         count = count + 1;
             document.getElementById("attempts").textContent = "ทายไปแล้ว: " + count + " ครั้ง";
-        let guess = Number(document.getElementById("guessInput").value);
         if (guess > secretNumber) {
         document.getElementById("message").textContent = "มากไป";
     } else if (guess < secretNumber) {
