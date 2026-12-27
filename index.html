@@ -31,18 +31,21 @@
 </head>
 <body>
     <h1>Hello โอ๊ต</h1>
+    <button id="easyBtn">ง่าย (1-10)</button>
+    <button id="hardBtn">ยาก (1-50)</button>
     <input type="number" id="guessInput" placeholder="ทาย 1 - 10">
     <button id="guessBtn">ทายเลย!</button>
     <button id="restartBtn">เริ่มเกมใหม่</button>
     <p id="message">เริ่มทายได้เลยครับ!</p>
     <p id="attempts">ทายไปแล้ว: 0 ครั้ง</p>
     <script>
-    let secretNumber = Math.floor(Math.random() * 10) + 1;
+    let maxNumber = 10;
+    let secretNumber = Math.floor(Math.random() * maxNumber) + 1;
     let count = 0;
     document.getElementById("guessBtn").addEventListener("click", function(){
         let guess = Number(document.getElementById("guessInput").value);   
-       if (guess < 1 || guess > 10) {                                     
-           document.getElementById("message").textContent = "กรุณาใส่เลข 1 ถึง 10 เท่านั้นครับ!";  
+        if (guess < 1 || guess > maxNumber) {
+           document.getElementById("message").textContent = "กรุณาใส่เลข 1 ถึง " + maxNumber + " เท่านั้นครับ!";  
            return;                                                        
        }
         count = count + 1;
@@ -54,15 +57,32 @@
     } else {
         document.getElementById("message").textContent = "ถูกต้อง";
     }
+    document.getElementById("guessInput").value = "";
 });
     document.getElementById("restartBtn").addEventListener("click", function() {
-            secretNumber = Math.floor(Math.random() * 10) + 1;
+            secretNumber = Math.floor(Math.random() * maxNumber) + 1;
             count = 0;
             document.getElementById("attempts").textContent = "ทายไปแล้ว: 0 ครั้ง";
             document.getElementById("message").textContent = "เริ่มทายได้เลยครับ!";
             document.getElementById("guessInput").value = "";
         });
 
+        document.getElementById("guessInput").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                document.getElementById("guessBtn").click();
+            }
+        });
+        document.getElementById("easyBtn").addEventListener("click", function() {
+            maxNumber = 10;
+            document.getElementById("guessInput").placeholder = "ทาย 1 - 10";
+            document.getElementById("restartBtn").click();
+        });
+
+        document.getElementById("hardBtn").addEventListener("click", function() {
+            maxNumber = 50;
+            document.getElementById("guessInput").placeholder = "ทาย 1 - 50";
+            document.getElementById("restartBtn").click();
+        });
     </script>
 </body>
 </html>
