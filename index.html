@@ -39,10 +39,15 @@
     <button id="restartBtn">เริ่มเกมใหม่</button>
     <p id="message">เริ่มทายได้เลยครับ!</p>
     <p id="attempts">ทายไปแล้ว: 0 ครั้ง</p>
+    <p id="bestScoreText">สถิติดีที่สุด: -</p>
     <script>
     let maxNumber = 10;
     let secretNumber = Math.floor(Math.random() * maxNumber) + 1;
     let count = 0;
+    let bestScore = localStorage.getItem("bestScore");
+if (bestScore !== null) {
+    document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
+}
     document.getElementById("guessBtn").addEventListener("click", function(){
         let guess = Number(document.getElementById("guessInput").value);   
         if (guess < 1 || guess > maxNumber) {
@@ -57,6 +62,11 @@
         document.getElementById("message").textContent = "น้อยไป";
     } else {
         document.getElementById("message").textContent = "ถูกต้อง";
+        if (bestScore === null || count < Number(bestScore)) {
+            bestScore = count;
+            localStorage.setItem("bestScore", bestScore);
+            document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
+        }
     }
     document.getElementById("guessInput").value = "";
 });
