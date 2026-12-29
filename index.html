@@ -67,6 +67,8 @@ if (bestScore !== null) {
             localStorage.setItem("bestScore", bestScore);
             document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
         }
+        document.getElementById("guessBtn").disabled = true;
+        document.getElementById("guessInput").disabled = true;
     }
     document.getElementById("guessInput").value = "";
 });
