@@ -1,22 +1,23 @@
-      <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
-    <head>
+
+<head>
     <style>
         body {
-            background-color: #1e293b; 
-            color: white;              
-            text-align: center;        
-            font-family: sans-serif;   
-            padding-top: 80px;         
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            font-family: sans-serif;
+            padding-top: 80px;
         }
 
         button {
-            background-color: #3b82f6; 
-            color: white;              
-            border: none;              
-            padding: 10px 20px;       
-            border-radius: 8px;        
-            cursor: pointer;           
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
         }
 
         input {
@@ -24,11 +25,13 @@
             border-radius: 8px;
             border: none;
         }
+
         #restartBtn {
             background-color: #ef4444;
         }
     </style>
 </head>
+
 <body>
     <h1>Hello โอ๊ต</h1>
     <button id="easyBtn">ง่าย (1-10)</button>
@@ -41,38 +44,46 @@
     <p id="attempts">ทายไปแล้ว: 0 ครั้ง</p>
     <p id="bestScoreText">สถิติดีที่สุด: -</p>
     <script>
-    let maxNumber = 10;
-    let secretNumber = Math.floor(Math.random() * maxNumber) + 1;
-    let count = 0;
-    let bestScore = localStorage.getItem("bestScore");
-if (bestScore !== null) {
-    document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
-}
-    document.getElementById("guessBtn").addEventListener("click", function(){
-        let guess = Number(document.getElementById("guessInput").value);   
-        if (guess < 1 || guess > maxNumber) {
-           document.getElementById("message").textContent = "กรุณาใส่เลข 1 ถึง " + maxNumber + " เท่านั้นครับ!";  
-           return;                                                        
-       }
-        count = count + 1;
-            document.getElementById("attempts").textContent = "ทายไปแล้ว: " + count + " ครั้ง";
-        if (guess > secretNumber) {
-        document.getElementById("message").textContent = "มากไป";
-    } else if (guess < secretNumber) {
-        document.getElementById("message").textContent = "น้อยไป";
-    } else {
-        document.getElementById("message").textContent = "ถูกต้อง";
-        if (bestScore === null || count < Number(bestScore)) {
-            bestScore = count;
-            localStorage.setItem("bestScore", bestScore);
+        let maxNumber = 10;
+        let secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+        let count = 0;
+        let bestScore = localStorage.getItem("bestScore");
+        if (bestScore !== null) {
             document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
         }
-        document.getElementById("guessBtn").disabled = true;
-        document.getElementById("guessInput").disabled = true;
-    }
-    document.getElementById("guessInput").value = "";
-});
-    document.getElementById("restartBtn").addEventListener("click", function() {
+        document.getElementById("guessBtn").addEventListener("click", function () {
+            let guess = Number(document.getElementById("guessInput").value);
+            if (guess < 1 || guess > maxNumber) {
+                document.getElementById("message").textContent = "กรุณาใส่เลข 1 ถึง " + maxNumber + " เท่านั้นครับ!";
+                return;
+            }
+            count = count + 1;
+            document.getElementById("attempts").textContent = "ทายไปแล้ว: " + count + " ครั้ง";
+            if (guess > secretNumber) {
+                document.getElementById("message").textContent = "มากไป";
+            } else if (guess < secretNumber) {
+                document.getElementById("message").textContent = "น้อยไป";
+            } else {
+                document.getElementById("message").textContent = "ถูกต้อง";
+
+                if (bestScore === null || count < Number(bestScore)) {
+                    bestScore = count;
+                    localStorage.setItem("bestScore", bestScore);
+                    document.getElementById("bestScoreText").textContent = "สถิติดีที่สุด: " + bestScore + " ครั้ง";
+                }
+
+                document.getElementById("guessBtn").disabled = true;
+                document.getElementById("guessInput").disabled = true;
+            }
+
+            if (count === 7 && guess !== secretNumber) {
+                document.getElementById("guessBtn").disabled = true;
+                document.getElementById("guessInput").disabled = true;
+                document.getElementById("message").textContent = "หมดสิทธิ์ทายแล้วครับ";
+            }
+            document.getElementById("guessInput").value = "";
+        });
+        document.getElementById("restartBtn").addEventListener("click", function () {
             secretNumber = Math.floor(Math.random() * maxNumber) + 1;
             count = 0;
             document.getElementById("attempts").textContent = "ทายไปแล้ว: 0 ครั้ง";
@@ -82,28 +93,31 @@ if (bestScore !== null) {
             document.getElementById("guessInput").disabled = false;
         });
 
-        document.getElementById("guessInput").addEventListener("keydown", function(event) {
+        document.getElementById("guessInput").addEventListener("keydown", function (event) {
+
             if (event.key === "Enter") {
                 document.getElementById("guessBtn").click();
             }
         });
-        document.getElementById("easyBtn").addEventListener("click", function() {
+        document.getElementById("easyBtn").addEventListener("click", function () {
             maxNumber = 10;
             document.getElementById("guessInput").placeholder = "ทาย 1 - 10";
             document.getElementById("restartBtn").click();
         });
 
-        document.getElementById("mediumBtn").addEventListener("click", function() {
+        document.getElementById("mediumBtn").addEventListener("click", function () {
             maxNumber = 25;
             document.getElementById("guessInput").placeholder = "ทาย 1 - 25";
             document.getElementById("restartBtn").click();
         });
 
-        document.getElementById("hardBtn").addEventListener("click", function() {
+        document.getElementById("hardBtn").addEventListener("click", function () {
             maxNumber = 50;
             document.getElementById("guessInput").placeholder = "ทาย 1 - 50";
             document.getElementById("restartBtn").click();
         });
+
     </script>
 </body>
+
 </html>
