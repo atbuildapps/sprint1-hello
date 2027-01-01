@@ -78,6 +78,8 @@ if (bestScore !== null) {
             document.getElementById("attempts").textContent = "ทายไปแล้ว: 0 ครั้ง";
             document.getElementById("message").textContent = "เริ่มทายได้เลยครับ!";
             document.getElementById("guessInput").value = "";
+            document.getElementById("guessBtn").disabled = false;
+            document.getElementById("guessInput").disabled = false;
         });
 
         document.getElementById("guessInput").addEventListener("keydown", function(event) {
